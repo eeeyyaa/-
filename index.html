@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>슬라이드 메이커 — 인터랙티브 프레젠테이션 에디터</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body class="editor">
+<header class="topbar">
+  <div class="brand">
+    <strong>Slide Maker</strong>
+    <span class="muted">인터랙티브 프레젠테이션 에디터</span>
+  </div>
+  <div class="topbar-actions">
+    <button id="btn-preview" class="btn">전체 미리보기</button>
+    <button id="btn-publish" class="btn primary">발행하기</button>
+    <button id="btn-export" class="btn">JSON 내보내기</button>
+    <label class="btn file-btn">
+      JSON 가져오기
+      <input id="file-import" type="file" accept="application/json" hidden />
+    </label>
+  </div>
+</header>
+
+<main class="workbench">
+  <aside class="sidebar pages">
+    <div class="sidebar-head">
+      <h3>페이지</h3>
+      <button id="btn-add-page" class="btn small">+ 추가</button>
+    </div>
+    <ol id="page-list" class="page-list"></ol>
+  </aside>
+
+  <section class="center">
+    <div class="center-head">
+      <h3>레이아웃 템플릿</h3>
+      <div id="template-picker" class="template-picker"></div>
+    </div>
+    <div class="stage-wrap">
+      <div id="stage" class="stage"></div>
+    </div>
+    <div class="stage-toolbar">
+      <button id="btn-prev" class="btn small">◀ 이전</button>
+      <span id="page-indicator" class="muted"></span>
+      <button id="btn-next" class="btn small">다음 ▶</button>
+    </div>
+  </section>
+
+  <aside class="sidebar inspector">
+    <h3>내용 편집</h3>
+    <div id="content-editor" class="content-editor"></div>
+    <h3>인터랙션</h3>
+    <div id="interaction-editor" class="interaction-editor"></div>
+  </aside>
+</main>
+
+<dialog id="publish-dialog" class="publish-dialog">
+  <form method="dialog">
+    <h3>발행 완료</h3>
+    <p class="muted">아래 URL을 공유하면 누구나 슬라이드를 볼 수 있습니다.</p>
+    <textarea id="publish-url" readonly rows="3"></textarea>
+    <div class="row">
+      <button id="btn-copy-url" class="btn primary" type="button">URL 복사</button>
+      <button id="btn-open-url" class="btn" type="button">새 탭에서 열기</button>
+      <button class="btn" value="close">닫기</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="templates.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

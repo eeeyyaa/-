@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>프레젠테이션</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body class="viewer">
+<div id="viewer-stage" class="viewer-stage"></div>
+
+<div class="viewer-hud">
+  <button id="v-prev" class="hud-btn" aria-label="이전">◀</button>
+  <span id="v-indicator"></span>
+  <button id="v-next" class="hud-btn" aria-label="다음">▶</button>
+  <button id="v-fullscreen" class="hud-btn" aria-label="전체화면">⛶</button>
+  <a class="hud-btn" href="index.html" title="에디터로">✎</a>
+</div>
+
+<div id="v-empty" class="viewer-empty" hidden>
+  <h1>슬라이드가 없습니다</h1>
+  <p>발행 URL이 잘못되었거나 비어 있습니다.</p>
+  <a class="btn primary" href="index.html">에디터로 가기</a>
+</div>
+
+<script src="templates.js"></script>
+<script src="viewer.js"></script>
+</body>
+</html>
