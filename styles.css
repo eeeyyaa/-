@@ -415,9 +415,19 @@ body.viewer {
   display: grid; place-items: center;
 }
 .viewer-stage .stage {
-  width: min(96vw, calc(96vh * 16 / 9));
-  height: auto; aspect-ratio: 16/9;
+  width: 100vw;
+  height: 100vh;
+  aspect-ratio: auto;
   border-radius: 0;
+}
+/* Slide canvas (and its background) fills the screen, but inner content
+   stays at the original 16:9 design size (896×464 inside 1024×576) and
+   is centered both horizontally and vertically via dynamic padding. */
+.viewer-stage .slide {
+  padding-left:  max(64px, calc((100vw - 896px) / 2));
+  padding-right: max(64px, calc((100vw - 896px) / 2));
+  padding-top:    max(56px, calc((100vh - 464px) / 2));
+  padding-bottom: max(56px, calc((100vh - 464px) / 2));
 }
 .viewer-hud {
   position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%);
